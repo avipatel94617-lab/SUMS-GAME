@@ -1,0 +1,149 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D LED Ganit Ki Kitaab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="ambient-glow"></div>
+
+    <div class="scene" id="scene">
+        <div class="book-controls led-border-pill">
+            <button id="prevBtn" disabled>⬅️ Pichhla Page</button>
+            <span id="pageIndicator">Cover Page</span>
+            <button id="nextBtn">Agla Page ➡️</button>
+        </div>
+
+        <div class="book-wrapper" id="bookWrapper">
+            <div class="book" id="book">
+                <!-- Page 0: Front Cover -->
+                <div class="sheet" id="sheet0" style="z-index: 5;">
+                    <div class="page front cover-front">
+                        <div class="led-frame">
+                            <div class="cover-content">
+                                <h1>3D Ganit Ki Kitaab</h1>
+                                <p>Neon LED Edition • Khel-Khel Mein Maths</p>
+                                <div class="symbols-3d">
+                                    <span>+</span><span>−</span><span>×</span><span>÷</span>
+                                </div>
+                                <button class="start-btn" onclick="flipForward()">Kitaab Kholein 📖</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="page back">
+                        <div class="led-page-inner">
+                            <h2>Swagat Hai!</h2>
+                            <p>Is 3D LED kitaab ke har panne par ek naya ganit ka khel hai:</p>
+                            <ul>
+                                <li><strong>Page 1:</strong> Jod (+) Ka 3D Game</li>
+                                <li><strong>Page 2:</strong> Ghatao (−) Ka 3D Game</li>
+                                <li><strong>Page 3:</strong> Guna (×) Ka 3D Game</li>
+                                <li><strong>Page 4:</strong> Bhag (÷) Ka 3D Game</li>
+                            </ul>
+                            <p class="tip">Sahi ghoomte hue 3D cube par click karein!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 1: Addition (+) -->
+                <div class="sheet" id="sheet1" style="z-index: 4;">
+                    <div class="page front game-page" data-op="add">
+                        <div class="led-page-inner">
+                            <div class="page-header">
+                                <span class="badge add-badge">Page 1: Jod (+)</span>
+                                <span class="score">Score: <b id="score-add">0</b></span>
+                            </div>
+                            <div class="question-box" id="q-add">5 + 3 = ?</div>
+                            <div class="cubes-arena" id="arena-add"></div>
+                            <div class="feedback" id="fb-add"></div>
+                        </div>
+                    </div>
+                    <div class="page back info-page">
+                        <div class="led-page-inner center-content">
+                            <h3>Jod (Addition) Tips 💡</h3>
+                            <p>Badi sankhya ko dimaag mein rakhein aur chhoti sankhya ko aage ginein.</p>
+                            <div class="example-card">Udaharan: 14 + 5 = 19</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 2: Subtraction (-) -->
+                <div class="sheet" id="sheet2" style="z-index: 3;">
+                    <div class="page front game-page" data-op="sub">
+                        <div class="led-page-inner">
+                            <div class="page-header">
+                                <span class="badge sub-badge">Page 2: Ghatao (−)</span>
+                                <span class="score">Score: <b id="score-sub">0</b></span>
+                            </div>
+                            <div class="question-box" id="q-sub">9 − 4 = ?</div>
+                            <div class="cubes-arena" id="arena-sub"></div>
+                            <div class="feedback" id="fb-sub"></div>
+                        </div>
+                    </div>
+                    <div class="page back info-page">
+                        <div class="led-page-inner center-content">
+                            <h3>Ghatao (Subtraction) Tips 💡</h3>
+                            <p>Chhoti sankhya se badi sankhya tak ginti karke antar nikalein.</p>
+                            <div class="example-card">Udaharan: 15 − 7 = 8</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 3: Multiplication (×) -->
+                <div class="sheet" id="sheet3" style="z-index: 2;">
+                    <div class="page front game-page" data-op="mul">
+                        <div class="led-page-inner">
+                            <div class="page-header">
+                                <span class="badge mul-badge">Page 3: Guna (×)</span>
+                                <span class="score">Score: <b id="score-mul">0</b></span>
+                            </div>
+                            <div class="question-box" id="q-mul">4 × 3 = ?</div>
+                            <div class="cubes-arena" id="arena-mul"></div>
+                            <div class="feedback" id="fb-mul"></div>
+                        </div>
+                    </div>
+                    <div class="page back info-page">
+                        <div class="led-page-inner center-content">
+                            <h3>Guna (Multiplication) Tips 💡</h3>
+                            <p>Guna ka matlab ek hi sankhya ko baar-baar jodna hota hai.</p>
+                            <div class="example-card">Udaharan: 4 × 3 = 4 + 4 + 4 = 12</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 4: Division (÷) & Back Cover -->
+                <div class="sheet" id="sheet4" style="z-index: 1;">
+                    <div class="page front game-page" data-op="div">
+                        <div class="led-page-inner">
+                            <div class="page-header">
+                                <span class="badge div-badge">Page 4: Bhag (÷)</span>
+                                <span class="score">Score: <b id="score-div">0</b></span>
+                            </div>
+                            <div class="question-box" id="q-div">12 ÷ 3 = ?</div>
+                            <div class="cubes-arena" id="arena-div"></div>
+                            <div class="feedback" id="fb-div"></div>
+                        </div>
+                    </div>
+                    <div class="page back cover-back">
+                        <div class="led-frame">
+                            <div class="cover-content">
+                                <h2>Shabaash! 🎉</h2>
+                                <p>Aapne saare 3D ganit ke khel poore kar liye.</p>
+                                <div class="total-score-box">
+                                    Kul Score: <span id="totalScore">0</span>
+                                </div>
+                                <button class="start-btn" onclick="resetBook()">Kitaab Band Karein 📕</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
